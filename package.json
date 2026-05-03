@@ -1,0 +1,22 @@
+{
+  "name": "web-tp4",
+  "version": "1.0.0",
+  "description": "",
+  "main": "Exercice-50.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git@gitlab.ensimag.fr:chehabm/web-tp4.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "eslint": "^9.22.0",
+    "serve": "^14.2.4"
+  },
+  "devDependencies": {
+    "cypress": "^14.1.0"
+  }
+}

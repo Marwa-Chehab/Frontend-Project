@@ -1,0 +1,41 @@
+# Use with VSCode Rest Client
+# https://github.com/Huachao/vscode-restclient
+# 1. define variables in settings.json
+# https://github.com/Huachao/vscode-restclient?tab=readme-ov-file#environment-variables
+# 2. see the request preview
+# https://marketplace.visualstudio.com/items?itemName=humao.rest-client#customize-response-preview
+# Settings => rest-client.previewOption : 
+#     - exchange (Preview the whole HTTP exchange(request and response))
+# 3. generate code snippet : https://marketplace.visualstudio.com/items?itemName=humao.rest-client#generate-code-snippet
+# copy the request + (cmd+alt+c) + javascript + fetch : and you have your fetch
+
+@url = https://cawrest.ensimag.fr
+@token = eyJhbGciOiJIUzI1NiJ9.eyJ1c2VyIjoiY2hlaGFibSJ9.r6SVIpRkUEsG-wQ3XdhlkNMT_ETzwG7XCvHyFFxFaIg
+
+### Who am I
+GET {{url}}/whoami HTTP/1.1
+x-access-token: {{token}}
+
+### 
+POST {{url}}/bmt/chehabm/reinit HTTP/1.1
+x-access-token: {{token}}
+
+###
+GET {{url}}/bmt/chehabm/tags HTTP/1.1
+x-access-token: {{token}}
+
+###
+
+POST {{url}}/bmt/chehabm/tags HTTP/1.1
+content-type: application/x-www-form-urlencoded
+x-access-token: {{token}}
+
+data={"name":"HEllo"}
+
+
+
+
+
+
+
+

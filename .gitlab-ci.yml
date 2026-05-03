@@ -1,0 +1,95 @@
+stages:                 # Les étapes associées au projet.
+  - lint                # Pour la vérification statique du code 
+  - badges-gen 
+  - build               # fabrication de l'application
+  - test                # Test de l'application
+  - jobcypress
+  - copy-build
+  - deploy              # Deploiement
+
+lint-html:          # Vérification de la qualité du code html
+  stage: lint           # Dans l'étape lint
+  tags:
+    - docker
+  image: node
+  script:
+    - npm install htmlhint
+    - npx htmlhint --config .htmlhint.rc *.html > linthtml_report.txt
+  artifacts:            # Les rapports seront disponibles pour d'autres jobs
+    when: always        # et ce même si le script renvoie une erreur (utile pour débugguer)
+    paths:
+      - linthtml_report.txt
+      - badge_lint-html.svg
+
+
+lint-js:                # Vérification de la qualité du code javascript
+  stage: lint           # Dans l'étape lint (s'exécutera en parallèle de lint-html-css)
+  tags:
+    - docker
+  image: node
+  script:
+    - npm install eslint
+    - npx eslint Exercice-50.js > lintes_report.txt
+  artifacts:            # Le rapport sera disponible pour d'autres jobs
+    when: always        # l’artefact est rendu disponible même s’il y a des erreurs
+    paths:
+      - lintes_report.txt
+
+jobcypress:
+  tags:
+    - docker  # Comme on utilise une image pour isoler on doit utiliser un runner docker 
+  image: cypress/base # Image fournie par cypress avec ce qu'il faut
+  script:
+    - npm i # Installe ce qui est décrit dans package.json
+    - ./node_modules/.bin/serve & # Lance le serveur
+    - npx cypress run # Lance les tests
+#    - kill -9 $(ps | grep node | awk '{print $1}') # Cette ligne pourrait permettre de tuer serve
+
+
+
+badges:                 # Job to generate badges
+  stage: badges-gen     # This job runs in the badges-gen stage
+  image: python:3.9     # Use Python 3.9 image
+  script:
+    - pip install anybadge
+    - ./genereBadges.sh # Script to generate badges
+  dependencies:         # Dependencies for this job
+    - lint-js
+    - lint-html
+  artifacts:
+    paths:
+      - badge_lint-js.svg  # Badge for JavaScript linting
+      - badge_lint-html.svg  # Badge for HTML linting
+    when: always          # Always upload artifacts, even if the job fails
+
+copy-build:
+  stage: build
+  script:
+    - mkdir -p public
+    - cp badge_lint-js.svg public/ || true
+    - cp badge_lint-html.svg public/ || true
+    - cp lintes_report.txt public/ || true
+    - cp linthtml_report.txt public/ || true
+  dependencies:
+    - lint-html
+    - lint-js
+    - badges
+  artifacts:
+    paths:
+      - public
+    when: always
+
+
+
+pages:
+  stage: deploy
+  script:
+    - mkdir -p public
+    - cp -r $(ls -A | grep -v '^public$') public/
+
+  artifacts:
+    paths:
+      - public
+  only:
+    - main
+

@@ -1,0 +1,85 @@
+{
+  "msg": "Bookmarks found",
+  "data": [
+    {
+      "id": 12117,
+      "title": "jQuery",
+      "description": "Framework javascript bien pratique",
+      "link": "https://jquery.com/",
+      "tags": [
+        {
+          "id": 16527,
+          "name": "Javascript"
+        }
+      ]
+    },
+    {
+      "id": 12118,
+      "title": "MDN Web docs",
+      "description": "Des ressources pour les développeurs, par les développeurs.",
+      "link": "https://developer.mozilla.org/fr/",
+      "tags": [
+        {
+          "id": 16525,
+          "name": "HTML"
+        },
+        {
+          "id": 16526,
+          "name": "CSS"
+        },
+        {
+          "id": 16527,
+          "name": "Javascript"
+        }
+      ]
+    },
+    {
+      "id": 12119,
+      "title": "Sequelize",
+      "description": "Documentation Sequelize un ORM javascript.",
+      "link": "https://sequelize.org/v5/",
+      "tags": [
+        {
+          "id": 16527,
+          "name": "Javascript"
+        },
+        {
+          "id": 16528,
+          "name": "SQL"
+        }
+      ]
+    },
+    {
+      "id": 12116,
+      "title": "W3School",
+      "description": "Site avec de nombreux exemples pour les technos web",
+      "link": "https://www.w3schools.com/",
+      "tags": [
+        {
+          "id": 16525,
+          "name": "HTML"
+        },
+        {
+          "id": 16526,
+          "name": "CSS"
+        },
+        {
+          "id": 16527,
+          "name": "Javascript"
+        }
+      ]
+    },
+    {
+      "id": 12116,
+      "title": "Local Test Bookmark",
+      "description": "Site local test",
+      "link": "no website",
+      "tags": [
+        {
+          "id": 16527,
+          "name": "Javascript"
+        }
+      ]
+    }
+  ]
+}

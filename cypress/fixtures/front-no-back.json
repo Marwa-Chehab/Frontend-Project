@@ -1,0 +1,30 @@
+{
+    "msg": "Tags found",
+    "data": [
+    {
+      "id": 156757,
+      "name": "HOLA"
+    },
+    {
+      "id": 2898,
+      "name": "HI"
+    },
+    {
+      "id": 98765,
+      "name": "HELLO"
+    },
+    {
+      "id": 44567,
+      "name": "Intercepted local data 1"
+    },
+    {
+      "id": 578768,
+      "name": "HEY"
+    },
+    {
+      "id": 8968,
+      "name": "Intercepted Local data 2"
+    }
+  ]
+  }
+  
